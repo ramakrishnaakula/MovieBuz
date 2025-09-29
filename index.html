@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieBuz.com</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>MovieBuz</h1>
+        <div class="filters-container">
+            <div class="language-filter">
+                <select id="languageFilter">
+                    <option value="all">All Languages</option>
+                    <option value="English">English</option>
+                    <option value="Telugu">Telugu</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="Korean">Korean</option>
+                    <option value="Spanish">Spanish</option>
+                    <option value="French">French</option>
+                </select>
+            </div>
+            <div class="data-source-toggle">
+                <label>
+                    <input type="radio" name="data-source" value="imdb" checked> IMDb
+                </label>
+                <label>
+                    <input type="radio" name="data-source" value="rotten"> Rotten Tomatoes
+                </label>
+            </div>
+        </div>
+        <div class="search-container">
+            <input type="text" id="movieSearch" placeholder="Search for movies...">
+            <button id="searchButton">Search</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="searchResults" class="search-results hidden">
+            <h2>Search Results</h2>
+            <div class="movie-grid" id="searchResultsGrid"></div>
+        </section>
+        
+        <section class="dashboard">
+            <div class="card">
+                <h2>Top Genres by Average Rating</h2>
+                <div class="chart-container">
+                    <canvas id="genresChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>Rating Trends Over Time</h2>
+                <div class="filters">
+                    <select id="genreFilter">
+                        <option value="all">All Genres</option>
+                    </select>
+                    <div class="year-range">
+                        <label for="yearStart">From:</label>
+                        <select id="yearStart"></select>
+                        <label for="yearEnd">To:</label>
+                        <select id="yearEnd"></select>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="trendsChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="movie-highlights">
+            <h2>Top Rated Movies</h2>
+            <div class="movie-grid" id="topMovies"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Movie data visualization project. Data sourced from sample IMDb and Rotten Tomatoes datasets.</p>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
